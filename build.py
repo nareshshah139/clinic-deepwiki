@@ -12,7 +12,7 @@ REPO = "nareshshah139/Clinic_Management_System"
 
 
 def blob_url(path: str, ref: str, lines: str | None = None) -> str:
-    url = f"https://github.com/{REPO}/blob/{ref}/{path.lstrip('./')}"
+    url = f"https://github.com/{REPO}/blob/{ref}/{path.removeprefix('./').lstrip('/')}"
     if lines:
         start, _, end = lines.partition("-")
         url += f"#L{start}" + (f"-L{end}" if end else "")
